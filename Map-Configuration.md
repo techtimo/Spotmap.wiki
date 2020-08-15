@@ -1,4 +1,3 @@
-# Configuration of the map
 In this section you will learn how to configure the map to your needs.
 
 To display the map use the shortcode `[spotmap]`. To configure the map we use attributes and values. 
@@ -45,13 +44,33 @@ Can be used to interrupt the line between sent positions. If two positions are s
 
 Set it to 0 if you don't like to see any line.
 
-`date-range-from=2021-01-01` can be used to show all points starting from date and time X. (Can lie in the future).
+`date-range-from` (No Default value) 
 
-`date-range-to=2022-01-01 19:00` can be used to show all points until date and time X.
+It can be used to show all points starting from date and time X. (Can lie in the future). 
+A possible value must match the format: `YYYY-MM-DD (HH:MM)`.
+The time is optional.
 
-- `auto-reload=1` will auto update the map without the need to reload the page.
+`date-range-to` 
 
-- `tiny-types=UNLIMITED-TRACK,STOP` can be used to configure if a point is shown with a big marker on the map or not
+It can be used to show all points until date and time X. Same format than above.
 
-- `feeds` can be set, if multiple feeds get used. (See example below)
+`date` 
+
+This attribute can be used to only show the data from only the speciefied date.
+
+`auto-reload=1` (Default: 0 (off) )
+
+If enabled (set to `1`) this will auto update the map without the need to reload the page.
+
+`tiny-types` 
+
+Supports multiple values. All listed point types will be shown as little dots on the map.
+
+`feeds` 
+
+can be set, if multiple feeds are set up in the Dashboard. In the settings section you can give the feed a name. This name can be specified here.
+If you have multiple feeds configured in the Dashboard. You can use the name of a feed as a value for this attribute.
+
+Let's imagine  you have three spot feeds configured in the Dashboard. For simplicity those are named as following: "Spot A" "Spot B" and "My third Spot"
+The feed data  of all three will be displayed normally. In case you want a subset use `feeds="Spot A,My third Spot"`
 
